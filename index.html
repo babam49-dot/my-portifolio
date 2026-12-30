@@ -20,7 +20,8 @@
     href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css?v=45" />
+  <link rel="stylesheet" href="style.css?v=44" />
+  <link rel="stylesheet" href="style.css?v=46" />
 </head>
 
 <body>
@@ -78,6 +79,10 @@
     ============================================================ -->
     <header class="floating-header" role="banner">
       <div class="sky-banner">
+        <!-- Real-feel multi-layer drifting sky clouds -->
+        <div class="cloud-layer cloud-back" aria-hidden="true"></div>
+        <div class="cloud-layer cloud-mid" aria-hidden="true"></div>
+        <div class="cloud-layer cloud-front" aria-hidden="true"></div>
         <!-- Real-time volumetric moving sky clouds canvas -->
         <canvas id="sky-clouds-canvas" aria-hidden="true"></canvas>
 
@@ -97,8 +102,8 @@
           </button>
 
           <div class="player-meta">
-            <div class="player-title">Love Yourz</div>
-            <div class="player-artist">J. Cole &bull; 2014 Forest Hills Drive</div>
+            <div class="player-title">Love Yourz (Classical)</div>
+            <div class="player-artist">J. Cole &bull; Piano Instrumental</div>
             <div class="player-progress-track" id="player-progress-track" aria-hidden="true">
               <div class="player-progress-fill" id="player-progress-fill"></div>
             </div>
@@ -192,7 +197,9 @@
               <div class="profile-role-line">
                 <span>FULL-STACK ENGINEER</span>
                 <span class="pipe">|</span>
-                <span class="role-typed-wrap"><span id="role-typed">KOTLIN &amp; ANDROID</span><span class="role-cursor" aria-hidden="true"></span></span>
+                <span>KOTLIN &amp; AI SYSTEMS</span>
+                <span class="role-typed-wrap"><span id="role-typed">KOTLIN &amp; ANDROID</span><span class="role-cursor"
+                    aria-hidden="true"></span></span>
               </div>
 
               <div class="profile-location">
@@ -210,9 +217,11 @@
         <!-- Right-aligned Social Action Pills (with Hover Preview Cards on Desktop!) -->
         <div class="social-pills">
           <div class="pill-hover-wrap">
-            <a href="https://x.com/" target="_blank" rel="noopener noreferrer" class="pill-btn" id="x-social-link" aria-label="X (Twitter)">
+            <a href="https://x.com/" target="_blank" rel="noopener noreferrer" class="pill-btn" id="x-social-link"
+              aria-label="X (Twitter)">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
               </svg>
               X
             </a>
@@ -351,7 +360,7 @@
             <div class="exp-body">
               <div class="exp-body-inner">
                 <div class="exp-label">Technologies &amp; Tools</div>
-                <div class="pill-wrap" data-tech-list="react,typescript,nextjs,nodejs,restapi,git,vercel"></div>
+                <div class="pill-wrap" data-tech-list="postgresql,graphql,restapi,dotnet,nodejs,spring,java,git"></div>
                 <div class="exp-label">What I've done</div>
                 <ul class="exp-bullets">
                   <li>Contributing to real-world <span class="hl-underline">enterprise web workflows</span>, supporting
@@ -536,7 +545,7 @@
               </p>
               <p class="project-desc">Full-stack commerce platform with a built-in escrow system that securely holds
                 buyer funds and releases payouts only after delivery confirmation.</p>
-              <div class="pill-wrap" data-tech-list="react,nodejs,express,postgresql"></div>
+              <div class="pill-wrap" data-tech-list="nextjs,nodejs,express,postgresql"></div>
               <div class="project-actions">
                 <div class="project-links-left">
                   <a href="https://github.com/babam49-dot" target="_blank" rel="noopener noreferrer"
@@ -577,7 +586,7 @@
                   portal</span></p>
               <p class="project-desc">Organizers create and manage events while attendees browse, reserve seats in real
                 time, and receive confirmations.</p>
-              <div class="pill-wrap" data-tech-list="react,nodejs,mongodb,vercel"></div>
+              <div class="pill-wrap" data-tech-list="react,nodejs,postgresql,vercel"></div>
               <div class="project-actions">
                 <div class="project-links-left">
                   <a href="https://dinkenesh-event-management-system.vercel.app/" target="_blank"
@@ -665,13 +674,13 @@
               <p class="project-lead">On-device <span class="hl-underline">SMS expense &amp; budget</span> tracker</p>
               <p class="project-desc">Built in Kotlin to automatically read bank/payment SMS alerts, categorize every
                 paid transaction, and manage monthly budgets with zero manual input.</p>
-              <div class="pill-wrap" data-tech-list="kotlin,android,java,mysql"></div>
+              <div class="pill-wrap" data-tech-list="kotlin,android,git,github"></div>
               <div class="project-actions">
                 <div class="project-links-left">
-                  <button class="proj-link primary-link details-btn" type="button" data-project="fintrack">Demo Flow
-                    ↗</button>
+                  <a href="https://github.com/babam49-dot/Finance-Tracker-app" target="_blank" rel="noopener noreferrer"
+                    class="proj-link primary-link">GitHub ↗</a>
                   <span class="dot-sep">&bull;</span>
-                  <span class="proj-link muted-note">On-Device App</span>
+                  <button class="proj-link details-btn" type="button" data-project="fintrack">Demo Flow</button>
                 </div>
                 <button class="proj-link details-btn" type="button" data-project="fintrack">Details →</button>
               </div>
@@ -791,7 +800,8 @@
     </div>
   </div>
 
-  <script src="app.js?v=45" defer></script>
+  <script src="app.js?v=42" defer></script>
+  <script src="app.js?v=46" defer></script>
 </body>
 
 </html>

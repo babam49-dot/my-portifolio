@@ -36,6 +36,8 @@ const TECH_LOGOS = {
   github: { name: 'GitHub', src: `${TOOLS_DIR}/github.svg`, invertDark: true },
   nginx: { name: 'Nginx', src: `${TOOLS_DIR}/nginx.svg` },
   prisma: { name: 'Prisma', src: `${TOOLS_DIR}/prisma.svg`, invertDark: true },
+  dotnet: { name: '.NET', src: `${TOOLS_DIR}/dotnet.svg` },
+  spring: { name: 'Spring', src: `${TOOLS_DIR}/spring.svg` },
   restapi: { name: 'REST API', svg: `<svg class="t-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="12" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.5 7l7 4M8.5 17l7-4"/></svg>` }
 };
 
@@ -267,8 +269,9 @@ function initRoleTypewriter() {
 
   const roles = [
     'KOTLIN & ANDROID',
+    'ML, RAG SYSTEMS',
     'AI SYSTEMS',
-    'REACT & NODE.JS',
+    'REACT & NEXT.JS',
     'BACKEND APIS',
     'FULL-STACK APPS'
   ];
@@ -319,7 +322,7 @@ function initTechLogos() {
   const stackGrid = document.getElementById('tech-stack-grid');
   if (!stackGrid) return;
   const fullStack = [
-    'kotlin', 'android', 'java', 'typescript', 'javascript', 'python',
+    'kotlin', 'android', 'java', 'spring', 'dotnet', 'typescript', 'javascript', 'python',
     'react', 'nextjs', 'redux', 'html5', 'css3', 'tailwindcss',
     'nodejs', 'express', 'restapi', 'graphql', 'prisma',
     'postgresql', 'mongodb', 'mysql', 'redis',
@@ -708,12 +711,12 @@ function initLoveYourzPlayer() {
   let tickTimer = null;
   let sec = 0;
 
-  // Soulful warm piano-like chord progression fallback
-  const chords = [
-    [220.0, 261.63, 329.63, 392.0],
-    [196.0, 246.94, 293.66, 392.0],
-    [174.61, 220.0, 261.63, 349.23],
-    [164.81, 196.0, 246.94, 329.63]
+  // Classical piano-style arpeggio inspired by Love Yourz's gentle warm chords
+  const progressions = [
+    { bass: 110.0, notes: [220.0, 261.63, 329.63, 392.0, 329.63, 261.63] }, // Am7
+    { bass: 98.0,  notes: [196.0, 246.94, 293.66, 392.0, 293.66, 246.94] }, // G
+    { bass: 87.31, notes: [174.61, 220.0, 261.63, 329.63, 261.63, 220.0] }, // Fmaj7
+    { bass: 82.41, notes: [164.81, 196.0, 246.94, 329.63, 246.94, 196.0] }  // Em7
   ];
   let idx = 0;
 
@@ -728,25 +731,47 @@ function initLoveYourzPlayer() {
     playBtn.setAttribute('aria-pressed', String(playing));
   }
 
+  function triggerPianoNote(freq, startTime, duration, volume) {
+    const osc = audioCtx.createOscillator();
+    const harm = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    const filter = audioCtx.createBiquadFilter();
+
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, startTime);
+    harm.type = 'sine';
+    harm.frequency.setValueAtTime(freq * 2, startTime);
+
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(1400, startTime);
+    filter.frequency.exponentialRampToValueAtTime(420, startTime + duration);
+
+    const hGain = audioCtx.createGain();
+    hGain.gain.setValueAtTime(0.16, startTime);
+
+    gain.gain.setValueAtTime(0.0001, startTime);
+    gain.gain.linearRampToValueAtTime(volume, startTime + 0.035);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+    osc.connect(filter);
+    harm.connect(hGain);
+    hGain.connect(filter);
+    filter.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start(startTime);
+    harm.start(startTime);
+    osc.stop(startTime + duration + 0.05);
+    harm.stop(startTime + duration + 0.05);
+  }
+
   function playChord() {
     if (!audioCtx || !playing) return;
     const now = audioCtx.currentTime;
-    chords[idx++ % chords.length].forEach((f, i) => {
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      const filter = audioCtx.createBiquadFilter();
-      osc.type = i === 0 ? 'triangle' : 'sine';
-      osc.frequency.setValueAtTime(f, now);
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(680, now);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.03, now + 0.5);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.6);
-      osc.connect(filter);
-      filter.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + 3.7);
+    const bar = progressions[idx++ % progressions.length];
+    triggerPianoNote(bar.bass, now, 2.8, 0.04);
+    bar.notes.forEach((f, i) => {
+      triggerPianoNote(f, now + i * 0.42, 1.9, 0.026);
     });
   }
 
@@ -756,9 +781,9 @@ function initLoveYourzPlayer() {
     if (!audioCtx) audioCtx = new AC();
     if (audioCtx.state === 'suspended') audioCtx.resume();
     playChord();
-    chordTimer = setInterval(playChord, 3600);
+    chordTimer = setInterval(playChord, 2600);
     tickTimer = setInterval(() => {
-      sec = (sec + 1) % 211; // 3:31 duration
+      sec = (sec + 1) % 211;
       if (fill) fill.style.width = `${(sec / 211) * 100}%`;
       if (timeEl) timeEl.textContent = fmt(sec);
     }, 1000);
@@ -844,7 +869,7 @@ function initProjectModals() {
       features: [
         'Escrow money-hold workflow preventing premature payouts',
         'Clear order states: Paid & Held → Shipped → Confirmed & Released',
-        'Full-stack React, Node.js, Express & PostgreSQL architecture',
+        'Full-stack Next.js, Node.js, Express & PostgreSQL architecture',
         'Built for safer local e-commerce transactions'
       ],
       cta: { label: 'View GitHub ↗', href: 'https://github.com/babam49-dot' }
@@ -888,8 +913,8 @@ function initProjectModals() {
         { title: 'Transport SMS', sub: 'Auto-categorized: Commute', amt: '-120 ETB', type: 'out' },
         { title: 'Incoming Transfer SMS', sub: 'Auto-categorized: Income', amt: '+8,500 ETB', type: 'in' }
       ],
-      note: 'Because this is an on-device Android APK using SMS permissions, there is no web URL. Drop an APK/GitHub link here anytime or let visitors request a live phone demo.',
-      cta: { label: 'Request Live Demo via Email →', href: 'mailto:tewanayzewudu49@gmail.com?subject=Kotlin%20Financial%20Tracker%20Demo' }
+      note: 'Because this is an on-device Android APK using SMS permissions, the source code is on GitHub and runs directly on Android devices.',
+      cta: { label: 'View Repo on GitHub ↗', href: 'https://github.com/babam49-dot/Finance-Tracker-app' }
     }
   };
 

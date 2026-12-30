@@ -20,7 +20,7 @@
     href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css?v=44" />
+  <link rel="stylesheet" href="style.css?v=45" />
 </head>
 
 <body>
@@ -78,10 +78,8 @@
     ============================================================ -->
     <header class="floating-header" role="banner">
       <div class="sky-banner">
-        <!-- Real-feel multi-layer drifting sky clouds -->
-        <div class="cloud-layer cloud-back" aria-hidden="true"></div>
-        <div class="cloud-layer cloud-mid" aria-hidden="true"></div>
-        <div class="cloud-layer cloud-front" aria-hidden="true"></div>
+        <!-- Real-time volumetric moving sky clouds canvas -->
+        <canvas id="sky-clouds-canvas" aria-hidden="true"></canvas>
 
         <!-- Notched Top Navigation Pill -->
         <nav class="notch-nav" aria-label="Primary navigation">
@@ -194,7 +192,7 @@
               <div class="profile-role-line">
                 <span>FULL-STACK ENGINEER</span>
                 <span class="pipe">|</span>
-                <span>KOTLIN &amp; AI SYSTEMS</span>
+                <span class="role-typed-wrap"><span id="role-typed">KOTLIN &amp; ANDROID</span><span class="role-cursor" aria-hidden="true"></span></span>
               </div>
 
               <div class="profile-location">
@@ -211,6 +209,20 @@
 
         <!-- Right-aligned Social Action Pills (with Hover Preview Cards on Desktop!) -->
         <div class="social-pills">
+          <div class="pill-hover-wrap">
+            <a href="https://x.com/" target="_blank" rel="noopener noreferrer" class="pill-btn" id="x-social-link" aria-label="X (Twitter)">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+              X
+            </a>
+            <div class="social-preview-card" role="tooltip">
+              <img src="assets/profile.jpg" alt="Tewanay Zewudu X Preview" />
+              <strong>Tewanay Zewudu | X</strong>
+              <span>Placeholder link &bull; Send your X username to update this.</span>
+            </div>
+          </div>
+
           <div class="pill-hover-wrap">
             <a href="https://linkedin.com/in/tewanay-zewudu" target="_blank" rel="noopener noreferrer" class="pill-btn">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -779,7 +791,7 @@
     </div>
   </div>
 
-  <script src="app.js?v=42" defer></script>
+  <script src="app.js?v=45" defer></script>
 </body>
 
 </html>

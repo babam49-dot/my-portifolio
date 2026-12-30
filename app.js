@@ -138,6 +138,8 @@ const BLOG_POSTS = [
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
+  initSkyCloudsCanvas();
+  initRoleTypewriter();
   initTechLogos();
   initBlogsUI();
   initViewSwitching();
@@ -152,6 +154,158 @@ document.addEventListener('DOMContentLoaded', () => {
   initViewCounter();
   initProjectModals();
 });
+
+/* 0a. Real-Time Volumetric Moving Sky Clouds Canvas */
+function initSkyCloudsCanvas() {
+  const canvas = document.getElementById('sky-clouds-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  let w = 0;
+  let h = 0;
+
+  function resize() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    w = Math.max(300, rect.width);
+    h = Math.max(150, rect.height);
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Build layered puffy cumulus clouds with random lobes
+  function makeCloud(x, y, scale, speed, alpha) {
+    const puffs = [
+      { ox: -46, oy: 8, r: 24 },
+      { ox: -22, oy: -4, r: 30 },
+      { ox: 6, oy: -12, r: 36 },
+      { ox: 34, oy: -2, r: 28 },
+      { ox: 58, oy: 10, r: 22 },
+      { ox: -4, oy: 12, r: 28 },
+      { ox: 20, oy: 12, r: 26 }
+    ];
+    return { x, y, scale, speed, alpha, puffs };
+  }
+
+  const clouds = [
+    makeCloud(60, 46, 1.05, 11, 0.72),
+    makeCloud(290, 82, 0.9, 9, 0.65),
+    makeCloud(540, 40, 1.15, 12, 0.74),
+    makeCloud(760, 118, 0.95, 15, 0.8),
+    makeCloud(160, 132, 1.1, 18, 0.86),
+    makeCloud(420, 126, 1.25, 22, 0.9),
+    makeCloud(680, 66, 0.85, 16, 0.76),
+    makeCloud(30, 110, 0.95, 24, 0.88)
+  ];
+
+  function drawCloud(c) {
+    ctx.save();
+    ctx.translate(c.x, c.y);
+    ctx.scale(c.scale, c.scale);
+
+    // Subtle soft sky-blue underside shadow for 3D cumulus volume
+    ctx.globalAlpha = c.alpha * 0.35;
+    c.puffs.forEach((p) => {
+      const g = ctx.createRadialGradient(p.ox, p.oy + 5, p.r * 0.1, p.ox, p.oy + 5, p.r * 1.15);
+      g.addColorStop(0, 'rgba(130, 190, 232, 0.9)');
+      g.addColorStop(1, 'rgba(130, 190, 232, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(p.ox, p.oy + 5, p.r * 1.15, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Bright fluffy white sunlit cloud puffs
+    ctx.globalAlpha = c.alpha;
+    c.puffs.forEach((p) => {
+      const g = ctx.createRadialGradient(p.ox - p.r * 0.18, p.oy - p.r * 0.22, p.r * 0.08, p.ox, p.oy, p.r * 1.22);
+      g.addColorStop(0, 'rgba(255, 255, 255, 1)');
+      g.addColorStop(0.55, 'rgba(255, 255, 255, 0.85)');
+      g.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(p.ox, p.oy, p.r * 1.22, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    ctx.restore();
+  }
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+
+    // Fresh azure sky base
+    const sky = ctx.createLinearGradient(0, 0, 0, h);
+    sky.addColorStop(0, '#4bb4ef');
+    sky.addColorStop(0.55, '#82d1fa');
+    sky.addColorStop(1, '#cbeeff');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h);
+
+    clouds.forEach((c) => {
+      c.x += c.speed * dt;
+      if (c.x - 130 * c.scale > w) {
+        c.x = -130 * c.scale;
+      }
+      drawCloud(c);
+    });
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* 0b. Typewriter Self-Writing Role Title (rotates every ~5 seconds) */
+function initRoleTypewriter() {
+  const el = document.getElementById('role-typed');
+  if (!el) return;
+
+  const roles = [
+    'KOTLIN & ANDROID',
+    'AI SYSTEMS',
+    'REACT & NODE.JS',
+    'BACKEND APIS',
+    'FULL-STACK APPS'
+  ];
+
+  let roleIdx = 0;
+  let charIdx = roles[0].length;
+  let deleting = false;
+
+  function tick() {
+    const current = roles[roleIdx];
+    if (!deleting) {
+      el.textContent = current.slice(0, charIdx);
+      if (charIdx < current.length) {
+        charIdx++;
+        setTimeout(tick, 75);
+      } else {
+        deleting = true;
+        setTimeout(tick, 5000); // hold 5 seconds before rewriting
+      }
+    } else {
+      el.textContent = current.slice(0, charIdx);
+      if (charIdx > 0) {
+        charIdx--;
+        setTimeout(tick, 40);
+      } else {
+        deleting = false;
+        roleIdx = (roleIdx + 1) % roles.length;
+        setTimeout(tick, 280);
+      }
+    }
+  }
+
+  setTimeout(() => {
+    deleting = true;
+    tick();
+  }, 4500);
+}
 
 /* 1. Populate Real Tech Stack Brand Logos */
 function initTechLogos() {

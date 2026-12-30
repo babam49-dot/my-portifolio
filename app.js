@@ -142,6 +142,7 @@ const BLOG_POSTS = [
 document.addEventListener('DOMContentLoaded', () => {
   initSkyCloudsCanvas();
   initRoleTypewriter();
+  initGitHubProfilePreview();
   initTechLogos();
   initBlogsUI();
   initViewSwitching();
@@ -307,6 +308,42 @@ function initRoleTypewriter() {
     deleting = true;
     tick();
   }, 4500);
+}
+
+/* 0c. Real GitHub Profile Preview Card (avatar, name, bio, repos) */
+function initGitHubProfilePreview() {
+  const avatar = document.getElementById('gh-preview-avatar');
+  const nameEl = document.getElementById('gh-preview-name');
+  const bioEl = document.getElementById('gh-preview-bio');
+  if (!nameEl || !bioEl) return;
+
+  const USERNAME = 'babam49-dot';
+  const CACHE_KEY = `gh_profile_${USERNAME}`;
+
+  function apply(u) {
+    if (avatar && u.avatar_url) avatar.src = u.avatar_url;
+    nameEl.textContent = `${u.name || u.login} | GitHub`;
+    const stats = `${u.public_repos ?? 0} repos • ${u.followers ?? 0} followers`;
+    bioEl.textContent = u.bio ? `${u.bio} (${stats})` : `@${u.login} • ${stats}`;
+  }
+
+  try {
+    const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+    if (cached?.login) apply(cached);
+  } catch { /* ignore */ }
+
+  fetch(`https://api.github.com/users/${USERNAME}`)
+    .then((r) => (r.ok ? r.json() : null))
+    .then((u) => {
+      if (!u?.login) return;
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(u)); } catch { /* ignore */ }
+      apply(u);
+    })
+    .catch(() => {
+      if (bioEl.textContent.includes('Loading')) {
+        bioEl.textContent = `@${USERNAME} • GitHub profile`;
+      }
+    });
 }
 
 /* 1. Populate Real Tech Stack Brand Logos */

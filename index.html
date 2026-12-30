@@ -21,7 +21,7 @@
     rel="stylesheet" />
 
   <link rel="stylesheet" href="style.css?v=44" />
-  <link rel="stylesheet" href="style.css?v=47" />
+  <link rel="stylesheet" href="style.css?v=48" />
 </head>
 
 <body>
@@ -240,9 +240,11 @@
               LinkedIn
             </a>
             <div class="social-preview-card" role="tooltip">
-              <img src="assets/profile.jpg" alt="Tewanay Zewudu LinkedIn Preview" />
+              <div class="preview-brand-banner banner-linkedin">
+                <span class="banner-mark">in</span>
+              </div>
               <strong>Tewanay Zewudu | LinkedIn</strong>
-              <span>in/tewanay-zewudu &bull; Full-Stack Engineer, Kotlin &amp; AI Systems.</span>
+              <span>in/tewanay-zewudu &bull; Full-Stack AI Engineer, Kotlin &amp; RAG Systems.</span>
             </div>
           </div>
 
@@ -254,10 +256,10 @@
               </svg>
               GitHub
             </a>
-            <div class="social-preview-card" role="tooltip">
-              <img src="assets/profile.jpg" alt="Tewanay Zewudu GitHub Preview" />
-              <strong>@babam49-dot | GitHub</strong>
-              <span>Open-source web apps, Kotlin SMS tracker, QETO &amp; Gemini Git Commit.</span>
+            <div class="social-preview-card" role="tooltip" id="github-preview-card">
+              <img id="gh-preview-avatar" src="https://github.com/babam49-dot.png" alt="babam49-dot GitHub avatar" />
+              <strong id="gh-preview-name">@babam49-dot | GitHub</strong>
+              <span id="gh-preview-bio">Loading real GitHub profile…</span>
             </div>
           </div>
 
@@ -800,7 +802,7 @@
   </div>
 
   <script src="app.js?v=42" defer></script>
-  <script src="app.js?v=47" defer></script>
+  <script src="app.js?v=48" defer></script>
 </body>
 
 </html>

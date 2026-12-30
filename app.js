@@ -268,12 +268,11 @@ function initRoleTypewriter() {
   if (!el) return;
 
   const roles = [
+    'ML ENGINEER',
+    'RAG SYSTEMS',
     'KOTLIN & ANDROID',
-    'ML, RAG SYSTEMS',
-    'AI SYSTEMS',
-    'REACT & NEXT.JS',
-    'BACKEND APIS',
-    'FULL-STACK APPS'
+    'NEXT.JS & NODE.JS',
+    'BACKEND & APIS'
   ];
 
   let roleIdx = 0;
